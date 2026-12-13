@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees</title>
+</head>
+<body>
+
+<h2>Employees List</h2>
+
+<a href="{% url 'employee_add' %}">
+    Add New Employee
+</a>
+
+<hr>
+
+{% for employee in employees %}
+    <p>
+        <a href="{% url 'employee_detail' employee.id %}">
+            {{ employee.name }}
+        </a>
+        ({{ employee.department.name }} | {{ employee.experience }} yrs exp) —
+        <a href="{% url 'employee_update' employee.id %}">Edit</a> |
+        <a href="{% url 'employee_delete' employee.id %}">Delete</a>
+    </p>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+<h2>Employee Details</h2>
+<p>Name: {{ object.name }}</p>
+<p>Email: {{ object.email }}</p>
+<p>Salary: {{ object.salary }}</p>
+<p>Experience: {{ object.experience }} years</p>
+<p>Department: {{ object.department }}</p>
+
+<a href="{% url 'employee_update' object.id %}">Edit</a> |
+<a href="{% url 'employee_delete' object.id %}">Delete</a> |
+<a href="{% url 'employee_list' %}">Back</a>
+</body>
+</html>
